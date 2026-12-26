@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="gl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adestramento con bandas</title>
+<meta name="description" content="Plan de 8 semanas de forza con bandas elásticas e cardio, en galego.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4fd8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Adestramento">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--ink:light-dark(#17181c,#f4f4f2);--mut:light-dark(#565a63,#b3b6bf);--line:light-dark(#d9dbe0,#3a3d46);--soft:light-dark(#f1f2f4,#22242a);--ok:light-dark(#17181c,#f4f4f2);--okt:light-dark(#fff,#15161a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Lexend,Verdana,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.w{max-width:760px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left),env(safe-area-inset-right))}
+h1{font-size:clamp(32px,9vw,46px);line-height:1.05;margin:0;text-wrap:balance}h2{font-size:23px;line-height:1.2;margin:34px 0 12px}p{margin:0 0 12px}
+button,a.b{font:500 18px/1.2 Lexend,Verdana,sans-serif;min-height:52px;padding:12px 20px;border-radius:12px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:disabled{opacity:.3;cursor:default}.full,a.full{width:100%;background:var(--ink);color:var(--bg)}
+:focus-visible{outline:4px solid #7aa2ff;outline-offset:2px}
+input,select,textarea{font:500 18px Lexend,Verdana,sans-serif;width:100%;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+/* cabecera: color plano del día */
+.A{--c:#1f4fd8;--t:#fff}.B{--c:#d3342b;--t:#fff}.C{--c:#ffcb1f;--t:#17181c}.P{--c:#0b7a75;--t:#fff}.I,.K{--c:#0b7a75;--t:#fff}.R{--c:#33363f;--t:#fff}
+header{background:var(--c);color:var(--t);padding:calc(16px + env(safe-area-inset-top)) 0 0;overflow:hidden}
+header p{margin:10px 0 0;font-size:18px;max-width:34em}
+header .top{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin-bottom:14px}
+header button,header a.b{border-color:currentColor;color:inherit;min-height:48px;padding:8px 16px}
+header a.b.go{background:var(--t);color:var(--c);border:0;margin-top:20px;font-weight:700;font-size:20px;min-height:60px;padding-inline:28px}
+header.C a.b.go{color:#ffcb1f}
+header>svg{display:block;width:100%;height:92px;margin-top:10px}
+/* avisos */
+.av{border-radius:14px;background:var(--soft);margin-top:14px;position:relative}.av.am{background:#ffcb1f;color:#17181c}.av summary{list-style:none;text-decoration:none;font-size:18px;font-weight:500;line-height:1.3;min-height:60px;padding:10px 16px;gap:12px}.av summary::-webkit-details-marker{display:none}
+.av summary svg{width:30px;height:30px;flex:none}.av .fl{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.av .ti{flex:1}.av details[open] .fl{transform:rotate(180deg)}.av.pe summary{padding-right:62px}
+.av .bd{padding:2px 16px 16px}.av .x{position:absolute;right:6px;top:6px;width:48px;min-height:48px;padding:0;border:0}.av .x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.av .tabs{display:flex;gap:8px;margin-bottom:12px}.av .tabs button{flex:1;padding:8px}.av .tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}.av .cp{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.av.am button{border-color:#17181c;color:#17181c}
+/* raposo */
+.ante{display:block;font-size:20px;font-weight:500;line-height:1.3;margin-bottom:6px}
+.hero{display:grid;grid-template-columns:1fr minmax(150px,44%);gap:14px;align-items:end;margin-top:18px}.hero .fox{width:100%;max-width:230px;justify-self:end;display:block}.hero>div{padding-bottom:26px}
+.bub{position:relative;background:#fff;color:#17181c;border-radius:16px;padding:12px 14px;font-weight:500;font-size:17px;line-height:1.35}.bub::after{content:'';position:absolute;right:-11px;bottom:16px;border:8px solid transparent;border-left-color:#fff;border-right:0;border-left-width:12px}
+.hero a.b.go{margin-top:14px;text-align:center;width:100%;padding-inline:10px}
+header button.fb{border:0;padding:0;min-height:0;display:block;width:100%;border-radius:20px}.jp{animation:jp .5s ease-out}@keyframes jp{35%{transform:translateY(-14px)}70%{transform:translateY(2px)}}
+.tail{transform-origin:68px 86px;animation:tl 2.4s ease-in-out infinite alternate}@keyframes tl{from{transform:rotate(-3deg)}to{transform:rotate(6deg)}}
+.fin .fox{display:block;width:160px;margin:0 auto 6px}
+/* progreso */
+a.b.rac{width:100%;justify-content:flex-start;text-align:left;margin-top:22px;border:0;background:var(--soft);padding:14px 16px;gap:16px}.rac b{font-size:44px;line-height:1}.rac span{flex:1}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.num div{border-top:2px solid var(--ink);padding:10px 0 14px}.num b{display:block;font-size:28px;line-height:1.1}.num span{color:var(--mut);font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px 0;justify-items:center;text-align:center;font-size:16px;line-height:1;margin-top:14px}.cal>*{width:min(38px,100%);aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%}.cal>.h{aspect-ratio:auto;height:22px;color:var(--mut)}
+.cal .x{background:var(--c);color:var(--t);font-weight:700}.cal .hoy{box-shadow:inset 0 0 0 2px var(--ink)}.cal .off{visibility:hidden}.cal .fg{width:24px;height:29px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:16px;color:var(--mut)}.key span{display:flex;align-items:center;line-height:1}.key i{width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:7px}
+.gr{margin-top:28px}.gr h2{margin:0}.sel{display:flex;gap:28px;margin:12px 0 4px}.sel span{font-size:16px;color:var(--mut)}.sel b{display:block;font-size:28px;line-height:1.2;color:var(--ink);white-space:nowrap}#ch{display:block;width:100%;height:230px;touch-action:pan-y;cursor:pointer;--g:#e8481a;overflow:visible}#ch text{font:15px Lexend,Verdana,sans-serif;fill:var(--mut)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:16px;text-decoration:underline}.tb{display:grid;grid-template-columns:1fr auto auto;gap:6px 18px;font-size:16px}
+.act{border-top:1px solid var(--line);padding:14px 0}.act p{margin:4px 0 0}
+.fin{border:3px solid var(--c);border-radius:16px;padding:18px;margin-top:28px}.fin h2{margin:0 0 10px}.fin .two{margin:0 0 14px}.fin .num{margin-bottom:8px}
+/* listas */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 6px}.nav h2{margin:0;text-align:center}
+.nav button{width:56px;padding:0;font-size:26px}
+a.row,div.row{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;min-height:76px}
+.chip{background:var(--c);color:var(--t);border-radius:10px;width:60px;height:56px;display:grid;place-content:center;text-align:center;line-height:1.1;font-size:15px;font-weight:500}.chip b{font-size:21px;display:block}
+.row small,.mut{display:block;color:var(--mut);font-size:16px;font-weight:400;line-height:1.4}
+.row .st{font-size:16px;color:var(--mut)}.row .st.d{background:#15803d;color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-content:center}.st.d svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:3.5;display:block}
+.fg{width:1em;height:1.2em;flex:none;vertical-align:-.18em}.fg.no{filter:grayscale(1);opacity:.4}
+a.now,div.now{background:var(--soft);margin-inline:-10px;padding-inline:10px;width:calc(100% + 20px);border-radius:12px}
+ol,ul{margin:0;padding-left:1.4em}li{margin-bottom:8px}
+.set{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:1.6fr 1fr 1fr 54px;gap:8px;align-items:end}
+.set strong{grid-column:1/-1;font-size:20px}.set strong span{font-weight:400;color:var(--mut);font-size:17px}
+.set label,.f{font-size:16px;color:var(--mut)}.set label>*{margin-top:3px}
+.set select,.set input{padding-inline:8px;font-size:17px}.go2{background:#ffcb1f;color:#17181c;border-radius:12px;padding:14px 16px;margin:18px 0}.go2[hidden]{display:none}
+.ult{grid-column:1/-1;background:var(--soft);border-radius:8px;padding:6px 10px;font-size:17px}
+.ck{width:54px;padding:0}.ck svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:3.5;opacity:.25}.ck[aria-pressed=true]{background:#15803d;border-color:#15803d;color:#fff}.ck[aria-pressed=true] svg{opacity:1}
+.tip{background:var(--soft);border-radius:12px;padding:14px 16px;margin:18px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.two button{padding-inline:8px}
+.hist{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:17px}
+#nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;height:calc(74px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+#nav a{flex:1;max-width:250px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:15px;font-weight:500;color:var(--mut);text-decoration:none}#nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+#nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 4px var(--ink)}
+#rest{position:fixed;inset:auto 0 calc(74px + env(safe-area-inset-bottom));z-index:3;background:#17181c;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-size:20px;border-top:1px solid #555}#rest[hidden]{display:none}[data-ins][hidden]{display:none}#rest small{display:block;font-size:17px;font-weight:700;color:#ffcb1f}#rest button{border-color:#fff;color:#fff;min-height:48px}
+#rest b{font-variant-numeric:tabular-nums;font-size:26px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"><header class="A"><div class="w"><h1>Adestramento con bandas</h1><p>Cargando a túa semana.</p></div></header></div>
+<nav id="nav" aria-label="Principal"><a href="#hoy" data-n="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg>Inicio</a><a href="#progreso" data-n="progreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15l5-5 4 3 7-8"/></svg>Progreso</a><a href="#ajustes" data-n="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg>Axustes</a></nav>
+<div id="rest" role="timer" hidden><span><small id="rm"></small>Descansa <b id="rt">60</b> s</span><button id="rx">Saltar</button></div>
+<script>{
+const yt=i=>'https://www.youtube.com/watch?v='+i;
+// ---------- EJERCICIOS ----------
+const E={
+dividida:{n:'Agachamento dividido',m:'Coxas, glúteos e equilibrio',v:'bfA5LNqPDjc',l:1,p:['Dá un paso longo e queda aí. Pisa a banda co pé de diante e suxeita os extremos á altura dos ombros.','Baixa recto, dobrando os dous xeonllos, ata onde controles.','Sobe empurrando coa perna de diante.'],c:'O vídeo ensina o xesto sen banda. Apréndeo así primeiro e ponte preto dunha parede por se perdes o equilibrio.'},
+lateral:{n:'Pasos laterais con banda',m:'Lateral do cadril',v:'HgUZkJs1qeM',l:1,q:[10,15],p:['Pon a banda arredor das pernas, por riba dos xeonllos ou nos nocellos.','Dobra un pouco os xeonllos e dá pasos curtos cara a un lado.','Fai o mesmo número de pasos de volta.'],c:'A banda non se afrouxa nunca. Nos nocellos custa máis ca nos xeonllos.'},
+gemelo:{n:'Xemelgo a unha perna',m:'Xemelgos e equilibrio',v:'1gUi-82B2Xc',l:1,q:[10,15],sin:1,up:'Faino coa punta do pé nun chanzo e baixando máis o talón, coa man no pasamáns.',p:['De pé sobre unha perna, cunha man na parede.','Sobe o talón todo o que poidas e aguanta 1 segundo.','Baixa en 3 segundos.'],c:'Vai sen banda: o peso é o do teu corpo.'},
+thruster:{n:'Agachamento con empuxe arriba',m:'Todo o corpo',v:'y8H05CZRY0I',p:['Pisa a banda e suxeita os extremos á altura dos ombros.','Fai un agachamento.','Ao subir, aproveita o impulso e empurra as mans cara ao teito. Baixa as mans e repite.'],c:'Sobe o pulso: descansa máis dun minuto se o precisas. O vídeo está en inglés, pero o xesto vese ben.'},
+flexion:{n:'Flexións inclinadas',m:'Peito, brazos e abdome',v:'SWE_b1z7jKU',sin:1,up:'Apoia as mans nun sitio máis baixo: da mesada da cociña a un banco, e do banco ao chan.',p:['Apoia as mans na mesada da cociña ou nun banco que non se mova, algo máis abertas cós ombros.','Co corpo recto da cabeza aos talóns, baixa o peito cara ao bordo.','Empurra ata estirar os brazos.'],c:'Vai sen banda. Canto máis baixo sexa o apoio, máis custa.'},
+sentadilla:{n:'Agachamento con banda',m:'Coxas e glúteos',v:'PYpUze9SLFA',p:['Pisa a banda cos pés algo máis abertos cós ombros e suxeita os extremos á altura dos ombros.','Baixa levando o cadril cara a atrás, coma se foses sentar. Baixa só ata onde esteas cómodo.','Sobe empurrando o chan con todo o pé.'],c:'Os xeonllos apuntan cara a onde miran os pés. Pon unha cadeira detrás se che dá seguridade.'},
+muerto:{n:'Peso morto con banda',m:'Parte de atrás das pernas e glúteos',v:'sN_PnKkeGPo',p:['Pisa a banda cos pés á anchura do cadril e colle un extremo con cada man.','Cos xeonllos un pouco flexionados, leva o cadril cara a atrás e inclina o tronco.','Volve arriba apertando os glúteos.'],c:'As costas van sempre rectas. O movemento sae do cadril, non da cintura.'},
+puente:{n:'Ponte de glúteos',m:'Glúteos',v:'GRaEWo1JWEU',p:['Déitate boca arriba, cos pés apoiados e a banda atada por riba dos xeonllos.','Sobe o cadril ata aliñar ombros, cadril e xeonllos.','Aguanta 2 segundos arriba e baixa amodo.'],c:'Empurra un pouco os xeonllos cara a fóra para que a banda non os peche.'},
+abduccion:{n:'Perna cara ao lado',m:'Lateral do cadril e equilibrio',v:'gzrFyR1QlMs',l:1,p:['De pé, coa banda arredor dos nocellos e unha man apoiada na parede ou nunha cadeira firme.','Separa unha perna cara ao lado, sen inclinar o corpo.','Volve amodo, sen deixar que a banda tire de ti.'],c:'É un movemento curto. Se o corpo se inclina, subiches de máis.'},
+talones:{n:'Subir de puntas',m:'Xemelgos',v:'yyoubmNCDk4',sin:1,p:['De pé, cos pés á anchura do cadril e as mans apoiadas na parede.','Sobe os talóns todo o que poidas e aguanta 1 segundo.','Baixa en 3 segundos.'],c:'Este vai sen banda. Apunta «Sen banda» e marca a serie.'},
+remo:{n:'Remo sentado',m:'Costas',v:'KmpDowjBY2A',p:['Senta no chan cos xeonllos algo flexionados e pasa a banda pola planta dos pés.','Coas costas rectas, leva os cóbados cara a atrás pegados ao corpo.','Xunta as omoplatas 1 segundo e volve amodo.'],c:'Asegura ben a banda no centro do pé para que non escape. Se o chan che resulta incómodo, faino sentado nunha cadeira coas pernas estiradas.'},
+pecho:{n:'Press de peito',m:'Peito, ombros e brazos',v:'YVmEWu_Vl8c',p:['De pé, pasa a banda por detrás das costas, á altura das omoplatas, cun extremo en cada man.','Empurra cara a diante ata case estirar os brazos.','Volve amodo ata ter as mans xunto ao peito.'],c:'Ombros lonxe das orellas e abdome firme.'},
+aperturas:{n:'Abrir a banda',q:[10,15],m:'Parte alta das costas e postura',v:'IXEy9L2gISk',p:['Suxeita a banda diante de ti, cos brazos case estirados á altura dos ombros.','Abre os brazos cara aos lados ata achegar a banda ao peito.','Pecha amodo.'],c:'Usa a banda máis suave. Aquí mandan as costas, non os brazos.'},
+hombros:{n:'Press de ombros sentado',m:'Ombros',v:'H0hf9V6WvaM',p:['Senta nunha cadeira firme, enriba da banda, cun extremo en cada man á altura dos ombros.','Empurra cara a arriba sen arquear as costas.','Baixa amodo ata os ombros.'],c:'Se che molesta o ombro, sobe só ata onde non doia ou sáltao hoxe.'},
+biceps:{n:'Curl de bíceps',m:'Parte dianteira do brazo',v:'mkBhJlID8nE',p:['Pisa o centro da banda cos dous pés e colle os extremos.','Cos cóbados pegados á cintura, sobe as mans cara aos ombros.','Baixa en 3 segundos.'],c:'Se abaneas o corpo, usa unha banda máis suave.'},
+triceps:{n:'Extensión de tríceps',m:'Parte de atrás do brazo',v:'4h_aTNC1jl0',p:['Suxeita a banda por detrás das costas, coas mans detrás da cabeza e os cóbados mirando arriba.','Estira os brazos cara ao teito.','Dobra os cóbados amodo para volver.'],c:'Os cóbados quedan quietos. Se che molesta o ombro, sáltao hoxe.'},
+silla:{n:'Sentar e erguerse',m:'Pernas e equilibrio',v:'5fcd0pPWLEQ',p:['Senta no bordo dunha cadeira firme, apoiada na parede, cos pés á anchura do cadril.','Inclínate un pouco cara a diante e érguete sen usar as mans.','Senta en 3 segundos, sen deixarte caer.'],c:'Empeza sen banda. Cando che saia doado, pon unha por riba dos xeonllos.'},
+remopie:{n:'Remo a unha man',m:'Costas',v:'_yJmu_YOHHM',l:1,p:['Pisa a banda co pé adiantado, flexiona esa perna e inclina o tronco coas costas rectas.','Leva o cóbado cara a atrás, preto do corpo.','Baixa a man amodo.'],c:'Apoia a man libre na coxa ou nunha cadeira para descargar as costas.'},
+pallof:{n:'Press Pallof',m:'Abdome e cintura',v:'qrjDv2wGL4I',l:1,p:['Engancha a banda a un punto firme á altura do peito e ponte de lado a el.','Coas mans xuntas no peito, estira os brazos cara a diante.','Aguanta 2 segundos sen que a banda te xire e volve.'],c:'Se usas unha porta, ponlle unha ancoraxe específica, péchaa e colócate no lado cara ao que non se abre.'}};
+// ---------- PLAN ----------
+const T={A:{n:'Tren inferior',e:['sentadilla','dividida','muerto','puente','lateral','gemelo']},B:{n:'Tren superior',e:['remo','pecho','aperturas','hombros','biceps','triceps']},C:{n:'Corpo completo',e:['thruster','remopie','muerto','flexion','pallof']},I:{n:'Camiñar con cambios de ritmo',k:1},K:{n:'Cardio na casa',k:1},P:{n:'Ruta longa',k:1},R:{n:'Descanso'}};
+const D=['A','I','B','K','C','P','R'],DN=['luns','martes','mércores','xoves','venres','sábado','domingo'];
+// s: series mínimas, S: series máximas
+const F=[{n:'Atopar a túa banda',s:2,S:3,t:'De 2 a 3 series. Proba bandas ata dar coa que che toca en cada exercicio.'},{n:'Progresar',s:3,S:4,t:'De 3 a 4 series. Cando chegues ao máximo, sobe de banda.'}];
+const pr=w=>Math.ceil(w/2)-1,ph=w=>F[w<3?0:1],rg=e=>E[e].q||[8,12];
+const cam=w=>5+pr(w),mins=(w,d)=>D[d]=='I'?10+4*cam(w):D[d]=='K'?20:50+10*pr(w);
+// BANDS son as claves gardadas (non cambiar); BN, o nome que se ve
+const BANDS=['Sin banda','Amarilla','Roja','Verde','Azul','Negra'],BN={'Sin banda':'Sen banda',Amarilla:'Amarela',Roja:'Vermella',Verde:'Verde',Azul:'Azul',Negra:'Negra'};
+// ---------- DATOS ----------
+const KEY='entreno-bandas-v1',$=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+let ok=true,S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ok=false}};
+try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!S||!S.start){const n=new Date();S={start:iso(add(n,(8-n.getDay())%7)),round:1,bands:{},log:{}}}
+// Cada entreno hecho guarda su día (on). Completa los apuntados con versiones anteriores.
+const fix=()=>{const t=iso(new Date());for(const[k,g]of Object.entries(S.log)){const[r,w,d]=k.split('-').map(Number),e=T[D[d]]?.e;if(!g.done&&g.done!==false&&!g.t0&&e&&e.every(x=>(g.sets?.[x]||[]).filter(z=>z?.ok).length>=ph(w).s))g.done=true;if(g.done&&!g.on){const p=iso(add(day(S.start),(w-1)*7+d));g.on=r==S.round&&p<t?p:t}}save()};
+fix();
+const id=(w,d)=>S.round+'-'+w+'-'+d;
+const get=(w,d)=>S.log[id(w,d)]||{};
+const mut=(w,d)=>S.log[id(w,d)]??={sets:{}};
+const date=(w,d)=>add(day(S.start),(w-1)*7+d);
+const today=()=>{const n=new Date(),k=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(...(x=>[x.getFullYear(),x.getMonth(),x.getDate()])(day(S.start))))/864e5);return k<0?{pre:1,w:1,d:0}:k>55?{end:1,w:8,d:6}:{w:Math.floor(k/7)+1,d:k%7}};
+const MES=['xaneiro','febreiro','marzo','abril','maio','xuño','xullo','agosto','setembro','outubro','novembro','decembro'],MC=['xan','feb','mar','abr','mai','xuñ','xul','ago','set','out','nov','dec'];
+const fmt=d=>DN[(d.getDay()+6)%7]+', '+d.getDate()+' de '+MES[d.getMonth()];
+const exDone=(w,d,e)=>(get(w,d).sets?.[e]||[]).filter(s=>s?.ok).length;
+const prog=(w,d)=>T[D[d]].e.filter(e=>exDone(w,d,e)>=ph(w).s).length;
+const isDone=(w,d)=>!!get(w,d).done;
+const val=s=>[BN[s.b]||'',s.k!==''&&s.k!=null?s.k+' kg':'',s.r?s.r+' rep.':''].filter(Boolean).join(', ');
+const past=(e,w,d)=>{const cur=S.round*1000+w*10+d;return Object.entries(S.log).map(([k,v])=>{const[r,a,b]=k.split('-').map(Number);return{o:r*1000+a*10+b,r,w:a,d:b,s:(v.sets?.[e]||[]).filter(x=>x?.ok)}}).filter(x=>x.o<cur&&x.s.length).sort((a,b)=>b.o-a.o)};
+// ---------- RACHA ----------
+const lun=x=>iso(add(x,-((x.getDay()+6)%7)));
+const acts=()=>Object.entries(S.log).filter(([,g])=>g.done&&/^\d{4}-\d\d-\d\d$/.test(g.on)).map(([k,g])=>{const[r,w,d]=k.split('-').map(Number);return{r,w,d,c:D[d],g}}).filter(a=>T[a.c]).sort((a,b)=>a.g.on<b.g.on?1:a.g.on>b.g.on?-1:b.r*1000+b.w*10+b.d-a.r*1000-a.w*10-a.d);
+const racha=()=>{const A=acts(),W=new Set(A.map(a=>lun(day(a.g.on)))),t=day(lun(new Date())),now=W.has(iso(t)),back=x=>{let n=0;while(W.has(iso(x))){n++;x=add(x,-7)}return n};return{A,W,now,n:back(now?t:add(t,-7)),best:Math.max(0,...[...W].map(x=>back(day(x)))),wk:A.filter(a=>lun(day(a.g.on))==iso(t)).length}};
+const sem=n=>n+(n==1?' semana':' semanas'),ent=n=>n+(n==1?' adestramento':' adestramentos');
+const tot=g=>{let n=0,r=0,k=0;for(const[e,a]of Object.entries(g.sets||{}))for(const z of a)if(z?.ok){const m=(+z.r||0)*(E[e]?.l?2:1);n++;r+=m;k+=m*(+z.k||0)}return{n,r,k:Math.round(k)}};
+const keep=q=>q.n?(q.now?'Esta semana xa conta.':'Adestra antes de que remate o domingo para non perdela.'):'Fai un adestramento esta semana e empeza a contar.';
+// Todas las series máximas con las repeticiones máximas: toca subir
+const top=(e,w,a)=>{const x=a.filter(z=>z?.ok);return x.length>=ph(w).S&&x.every(z=>+z.r>=rg(e)[1])};
+const nextB=z=>{const c=BANDS.slice(1),k=c.filter(b=>+S.bands[b]>0).sort((a,b)=>S.bands[a]-S.bands[b]),i=k.indexOf(z.b);if(k.length>1&&i>=0)return k[i+1]||null;const n=c.indexOf(z.b);return k.length>1&&n<0&&z.b=='Sin banda'?k[0]:c[n+1]||null};
+const upMsg=(e,z)=>{if(E[e].sin)return E[e].up;if(!z.b)return'Colle unha banda máis forte.';const n=nextB(z);return n?'Pasa de '+BN[z.b].toLowerCase()+' a '+BN[n].toLowerCase()+' e volve a '+rg(e)[0]+' repeticións.':'Xa usas a máis forte. Agárraa máis curta ou baixa en 4 segundos.'};
+// ---------- PIEZAS ----------
+const band='<svg viewBox="0 0 800 92" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 62C160 6 290 90 440 48S690 8 810 44V74C690 38 590 36 440 78S160 38-10 92Z" fill="#000" opacity=".16"/><path d="M-10 50C160-6 290 78 440 36S690-4 810 32V62C690 26 590 24 440 66S160 26-10 80Z" fill="currentColor"/><path d="M-10 56C160 0 290 84 440 42S690 2 810 38" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/></svg>';
+const head=(c,back,t,p,x='',fox=0)=>`<header class="${c}"><div class="w"><div class="top">${back?`<a class="b" href="#${back[0]}">‹ ${back[1]}</a>`:'<strong>Adestramento con bandas</strong>'}</div><h1>${t}</h1>${p?`<p>${p}</p>`:''}${x}</div>${fox?'':band}</header>`;
+const chk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+const tick='<span role="img" aria-label="Feito">'+chk+'</span>';
+const fuego=on=>`<svg class="fg ${on?'':'no'}" viewBox="0 0 40 48" aria-hidden="true"><path d="M21 1c2 8 15 14 15 29a16 16 0 0 1-32 0c0-7 4-11 6-16 2 3 3 5 5 6 1-7 2-13 6-19z" fill="#f2541b"/><path d="M21 21c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 2-6 3-8 1 1 2 2 3 2 0-3 1-6 3-8z" fill="#ffcb1f"/></svg>`;
+// Raposo: pose = banda (forza), ruta (cardio), festa (feito), ola (antes de empezar), durme (descanso)
+const raposo=pose=>{const N='#2b0716',O='#ff8a2e',Q='#e8691a',W='#fff6ea',zz=pose=='durme',fe=pose=='festa';
+ const cola=`<g class="tail"><path d="M66 92C92 98 108 78 102 56c-3-10-14-8-15 1-1 11-8 17-20 17z" fill="${Q}"/><path d="M102 56c-3-10-14-8-15 1 0 4-1 7-3 10 6-3 13-2 19 3 .400-5 .200-10-1-14z" fill="${W}"/></g>`;
+ const pernas=`<path d="M41 92v18h-7M59 92v18h7" fill="none" stroke="${N}" stroke-width="8.500" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const tronco=`<path d="M33 54C25 66 24 84 30 93c6 8 34 8 40 0 6-9 5-27-3-39z" fill="${O}"/><path d="M62 54h5c8 12 9 30 3 39-3 4-11 6-20 6 14-8 18-26 12-45z" fill="${Q}"/><ellipse cx="48" cy="80" rx="13" ry="16" fill="${W}"/>`;
+ const ollos=zz||fe?[39,61].map(x=>`<path d="M${x-5.5} ${fe?41:38}q5.500 ${fe?-8:6} 11 0" fill="none" stroke="${N}" stroke-width="3.200" stroke-linecap="round"/>`).join(''):`<g fill="${N}"><circle cx="39" cy="38" r="6"/><circle cx="61" cy="38" r="6"/></g><g fill="#fff"><circle cx="41.200" cy="35.800" r="2.200"/><circle cx="63.200" cy="35.800" r="2.200"/></g>`;
+ const testa=`<path d="M20 30 17 3q0-5 5-3l24 15zM80 30l3-27q0-5-5-3L54 15z" fill="${O}"/><path d="M80 30l3-27q0-5-5-3l-9 6 4 22z" fill="${Q}"/><path d="M24 19 23 7l11 7zM76 19l1-12-11 7z" fill="${N}"/><path d="M50 9c22 0 35 12 35 28 0 15-18 27-35 27S15 52 15 37C15 21 28 9 50 9z" fill="${O}"/><path d="M71 13c9 5 14 14 14 24 0 15-18 27-35 27 18-8 29-28 21-51z" fill="${Q}"/><path d="M15.200 40c9-6 25-5 34.800 6 9.800-11 25.800-12 34.800-6C83 54 66 64 50 64S17 54 15.200 40z" fill="${W}"/><path d="M84.800 40C83 54 66 64 50 64c13-5 22-15 24-26.500 4 0 8 .800 10.800 2.500z" fill="#f3dfc8"/><path d="M19 24c14-9 48-9 62 0l3 7c-16-9-52-9-68 0z" fill="#1f4fd8"/><path d="M17.500 27.500c15-9 50-9 65 0" fill="none" stroke="#fff" stroke-width="1.700"/>${ollos}<ellipse cx="50" cy="45" rx="3.800" ry="2.800" fill="${N}"/>${zz?`<path d="M46 52q4 3 8 0" fill="none" stroke="${N}" stroke-width="2.400" stroke-linecap="round"/>`:`<path d="M42.500 50q7.500 ${fe?14:11} 15 0z" fill="${N}"/>`}<g fill="#ff5d73" opacity=".6"><circle cx="27" cy="48" r="5"/><circle cx="73" cy="48" r="5"/></g>`;
+ const br=(x,y,c,d,cx,cy)=>`<path d="M${x} ${y}Q${cx} ${cy} ${c} ${d}" fill="none" stroke="${x>50?Q:O}" stroke-width="9.500" stroke-linecap="round"/><circle cx="${c}" cy="${d}" r="6" fill="${N}"/>`;
+ const E1={banda:[34,69,10,77,20,74],ruta:[34,69,11,72,20,78],festa:[34,69,5,46,12,68],ola:[34,69,24,90,22,78],durme:0}[pose],E2={banda:[66,69,90,77,80,74],ruta:[66,69,78,90,78,78],festa:[66,69,95,46,88,68],ola:[66,69,95,46,88,68],durme:0}[pose];
+ const banda='<path d="M10 77q40 7 80 0" fill="none" stroke="#e23b32" stroke-width="6.500"/><path d="M12 75.500q38 7 76 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.500"/>';
+ const den=zz?`<path d="M20 100c-4-18 14-32 44-32 26 0 40 12 38 28-1 12-12 18-36 18H34c-8 0-12-6-14-14z" fill="${O}"/><path d="M102 92c1 14-9 22-36 22H48c26-2 42-16 40-42 9 4 14 11 14 20z" fill="${Q}"/><g transform="translate(-6 46) rotate(-6 50 40) scale(.98)">${testa}</g><path d="M34 114c24 2 62 2 70-18 3-10-9-14-14-5-7 11-20 13-40 11-22-2-28 11-16 12z" fill="${Q}"/><path d="M34 114c8 .600 18 1 28 .500-4-3-5-8-3-12-3 0-6-.200-9-.500-22-2-28 11-16 12z" fill="${W}"/><g fill="none" stroke="${N}" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><path d="M76 46h9l-9 10h9M86 30h7l-7 8h7"/></g>`
+  :cola+pernas+tronco+(pose=='banda'?banda:'')+(pose=='ruta'?'<path d="M12 44 7 114" stroke="#8a5527" stroke-width="5" stroke-linecap="round"/>':'')+br(...E1)+br(...E2)+testa;
+ return`<svg class="fox" viewBox="-5 -3 112 119" aria-hidden="true"><circle cx="51" cy="66" r="54" fill="#ffe3a3"/>${den}</svg>`};
+const FR={A:['Veña, que esas pernas aguantan!','Amodo e ben feito, así se fai!','Hoxe, un pouco máis forte ca onte!'],B:['A estirar a banda comigo!','Costas rectas e a por iso!','Cada repetición conta. Dálle!'],C:['Hoxe imos a por todo!','Ti podes con isto e con máis!','O difícil é poñerse. Imos!'],I:['A ver quen aguanta máis!','Respira fondo e dálle!','Costa arriba é onde se nota!'],K:['Hoxe suamos na casa!','Vinte minutos e xa está!','Súbelle á música e dálle!'],P:['Colle as botas, que hai ruta!','Sen présa, pero sen parar!','Hoxe tócanos ver monte!'],R:['Hoxe descansamos os dous.','Descansar tamén é adestrar.','Ben gañado o tes!'],
+feito:['Feito! Ben traballado!','Que orgulloso estou de ti!','Así si, campión!'],pre:['Ola! Estou listo para o luns!','Que ganas teño de empezar!','Imos facer bo equipo!'],fin:['Oito semanas! Que ben o fixeches!','Mira ata onde chegaches!']};
+const SE=['Moi ben! Unha menos!','Así, así! Colle aire.','Vas como un foguete!','Bo traballo! Respira.','Que ben che saíu!'];let fr=new Date().getDate(),se=0;
+const MU={A:'Pernas e glúteos. ',B:'Peito, costas e brazos. ',C:'Pernas, brazos e abdome. '};
+const sum=(w,d)=>{const t=D[d],f=ph(w);return T[t].k?mins(w,d)+' minutos':t=='R'?'O corpo recupérase':T[t].e.length+' exercicios, de '+f.s+' a '+f.S+' series'};
+const warn=()=>ok?'':'<div class="tip"><b>Este navegador non está gardando os datos.</b> Abre a páxina fóra do modo privado para non perder o que apuntes.</div>';
+// ---------- AVISOS ---------- (en Inicio ata pechalos; sempre en Axustes)
+const fl='<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',andr=/Android/.test(navigator.userAgent);
+let pide=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pide=e;document.querySelectorAll('[data-ins]').forEach(b=>b.hidden=false)});
+addEventListener('appinstalled',()=>{pide=null;(S.hid??={}).inst=1;save();document.querySelector('.av.pe')?.remove()});
+navigator.storage?.persist?.().catch(()=>{});
+const avSeg=ax=>!ax&&S.hid?.seg?'':`<div class="av am"><details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20.500h20zM12 10v5M12 17.800v.100"/></svg><span class="ti">${ax?'Consellos de seguridade':'Antes de empezar, le isto'}</span>${fl}</summary><div class="bd"><ul><li>Consulta co teu médico se tes algún problema de corazón, tensión alta, unha lesión ou operación recente, ou se levas moito tempo sen moverte.</li><li>Deixa o exercicio se notas dor no peito, mareo ou unha falta de aire fóra do normal. Se non pasa axiña, chama ao 112.</li><li>Solta o aire ao facer forza. Non aguantes a respiración.</li><li>Revisa as bandas antes de usalas. Se teñen gretas ou cortes, tíraas.</li></ul>${ax?'':'<button class="full" data-hid="seg" style="background:#17181c;color:#fff">Entendido</button>'}</div></details></div>`;
+const avInst=ax=>!ax&&(S.hid?.inst||navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'':`<div class="av ${ax?'':'pe'}"><details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3M10.500 18.500h3"/></svg><span class="ti">Instala a app no móbil</span>${fl}</summary><div class="bd"><div class="tabs">${['iPhone','Android'].map((t,i)=>`<button data-os="${i}" aria-pressed="${+andr==i}">${t}</button>`).join('')}</div>
+ <ol data-pa="0" ${andr?'hidden':''}><li>Abre esta páxina en <b>Safari</b>.</li><li>Toca <b>Compartir</b> <svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H6v12h12V9h-2M12 15V3M8.500 6 12 2.500 15.500 6"/></svg> (ás veces está nos tres puntos).</li><li>Escolle <b>Engadir á pantalla de inicio</b>. Co móbil en castelán, pon «Añadir a pantalla de inicio».</li></ol>
+ <ol data-pa="1" ${andr?'':'hidden'}><li>Abre esta páxina en <b>Chrome</b>.</li><li>Toca os <b>tres puntos</b> de arriba.</li><li>Escolle <b>Engadir á pantalla de inicio</b>. Co móbil en castelán, pon «Añadir a pantalla de inicio».</li></ol><button class="full" data-ins ${andr&&pide?'':'hidden'}>Instalar agora</button>
+ <p style="margin:10px 0 0"><b>Faino antes de apuntar nada</b> e entra sempre desde a icona, porque a icona e o navegador poden gardar os datos por separado.</p></div></details>${ax?'':'<button class="x" data-hid="inst" aria-label="Pechar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button>'}</div>`;
+app.addEventListener('click',e=>{if(e.target.closest('[data-ins]')&&pide){pide.prompt();return}const h=e.target.closest('[data-hid]'),o=e.target.closest('[data-os]');if(h){(S.hid??={})[h.dataset.hid]=1;save();h.closest('.av').remove()}if(o){const v=o.closest('.av');v.querySelectorAll('[data-os]').forEach(x=>x.setAttribute('aria-pressed',x==o));v.querySelectorAll('[data-pa]').forEach(x=>x.hidden=x.dataset.pa!=o.dataset.os)}});
+// ---------- PANTALLAS ----------
+function semana(w){
+ const n=today(),t=D[n.d],nn=n.end?'R':t,first=!w;w=w||n.w;const f=ph(w);
+ const fk=FR[n.end?'fin':n.pre?'pre':isDone(n.w,n.d)?'feito':t];
+ const ante=n.pre?'O '+fmt(day(S.start))+', empezas con':isDone(n.w,n.d)?'Hoxe xa fixeches':'Que toca hoxe?';
+ app.innerHTML=head(nn,null,n.end?'8 semanas completadas':`<small class="ante">${ante}</small>${T[t].n}`,n.end?'Podes empezar outra volta en Axustes.':(MU[t]||'')+sum(n.w,n.d)+'.',`<div class="hero"><div><div class="bub" id="bub" aria-live="polite">${fk[fr%fk.length]}</div>${n.end||t=='R'?'':`<a class="b go" href="#dia-${n.w}-${n.d}">${n.pre?'Ver o primeiro adestramento':isDone(n.w,n.d)?'Ver outra vez':'Empezar'}</a>`}</div><button class="fb" id="fb" aria-label="Outra mensaxe do raposo">${raposo(n.end||isDone(n.w,n.d)?'festa':n.pre?'ola':t=='R'?'durme':T[t].k?'ruta':'banda')}</button></div>`,1)+
+ `<div class="w">${warn()}${avInst()}${(q=>`<a class="b rac" href="#progreso"><b style="display:flex;align-items:center;gap:8px">${fuego(q.n)}${q.n}</b><span>${q.n==1?'semana seguida':'semanas seguidas'}<small class="mut">${keep(q)}</small></span><span style="flex:none" aria-hidden="true">›</span></a>`)(racha())}<div class="nav"><button id="pw" aria-label="Semana anterior" ${w<2?'disabled':''}>‹</button><h2>Semana ${w} de 8</h2><button id="nw" aria-label="Semana seguinte" ${w>7?'disabled':''}>›</button></div>
+ <p class="mut" style="text-align:center"><b>${f.n}.</b> ${f.t}</p>
+ ${D.map((c,d)=>{const x=date(w,d),h=!n.pre&&!n.end&&w==n.w&&d==n.d,dn=isDone(w,d),p=T[c].e?prog(w,d):0,tag=c=='R'?'div':'a';return`<${tag} class="b row ${h?'now':''}" ${c=='R'?'':`href="#dia-${w}-${d}"`}><span class="chip ${c}">${DN[d].slice(0,3)}<b>${x.getDate()}</b></span><span>${T[c].n}<small>${sum(w,d)}</small></span><span class="st ${dn?'d':''}">${dn?tick:p?p+' de '+T[c].e.length:h?'Hoxe':''}</span></${tag}>`}).join('')}
+ <p class="mut" style="margin-top:14px">Un día non podes? Faino ao seguinte. Deixa polo menos un día entre dous adestramentos de forza.</p></div>`;
+ $('#fb').onclick=e=>{fr++;$('#bub').textContent=fk[fr%fk.length];const v=$('#fb .fox');v.classList.remove('jp');v.getBoundingClientRect();v.classList.add('jp')};
+ $('#pw').onclick=()=>location.hash='semana-'+(w-1);$('#nw').onclick=()=>location.hash='semana-'+(w+1)}
+function dia(w,d){
+ const c=D[d],f=ph(w),bk=['semana-'+w,'Semana '+w];
+ if(T[c].k){const g=get(w,d),n=cam(w),how={I:['5 minutos camiñando normal para quentar.',n+' veces: 2 minutos moi rápido ou costa arriba e 2 minutos suave.','5 minutos tranquilos para rematar.'],K:['Pon o vídeo e segue o ritmo: 20 minutos sen saltos, máis o quecemento.','Se algún exercicio che molesta, camiña no sitio ata o seguinte.','Tamén vale bici, elíptica ou nadar 20 minutos.'],P:['Escolle unha ruta con costas, non un paseo chan.','Mantén un ritmo no que poidas falar, pero non cantar.','Se che queda curta, busca máis desnivel antes ca máis tempo.']}[c];
+  app.innerHTML=head(c,bk,T[c].n,'O '+fmt(date(w,d))+'. '+mins(w,d)+' minutos.')+`<div class="w"><h2>Como facelo</h2><ol>${how.map(x=>`<li>${x}</li>`).join('')}</ol>${c=='I'?'<div class="tip">Na parte rápida só che saen frases curtas. Se non podes dicir nin iso, afrouxa.</div>':''}${c=='K'?`<a class="b" href="${yt('CSY52AY7xU4')}" target="_blank" rel="noopener">Ver vídeo en YouTube</a>`:''}<div id="fin"></div></div>`;fin(w,d);return}
+ if(c=='R')return semana(w);
+ const nx=T[c].e.findIndex(e=>exDone(w,d,e)<f.s);
+ app.innerHTML=head(c,bk,T[c].n,'O '+fmt(date(w,d))+'. De '+f.s+' a '+f.S+' series por exercicio, con 1 minuto de descanso.')+
+ `<div class="w"><h2>Quenta 5 minutos</h2><p>Camiña no sitio e move ombros, cadril e nocellos en círculos suaves.</p><a class="b" href="${yt('8E17STFtdJ0')}" target="_blank" rel="noopener">Ver vídeo de quecemento</a>
+ <h2>Exercicios</h2>${T[c].e.map((e,i)=>{const k=exDone(w,d,e),dn=k>=f.s;return`<a class="b row ${i==nx?'now':''}" href="#ej-${w}-${d}-${i}"><span class="chip ${c}"><b>${i+1}</b></span><span>${E[e].n}<small>${E[e].m}${(z=>z&&top(e,z.w,z.s)?' · Toca subir':'')(past(e,w,d)[0])}</small></span><span class="st ${dn?'d':''}">${dn?tick:k+' de '+f.s}</span></a>`}).join('')}
+ ${nx<0||get(w,d).done?'':`<a class="b full" style="margin-top:20px" href="#ej-${w}-${d}-${nx}">${nx||exDone(w,d,T[c].e[0])?'Seguir':'Empezar'}: ${E[T[c].e[nx]].n}</a>`}<div id="fin"></div></div>`;fin(w,d)}
+// Estimación: 5 min de calentamiento y, por serie, 40 s de trabajo (80 si es por lados) y 1 min de descanso
+const est=(w,d)=>{let x=300;for(const e of T[D[d]].e)x+=(exDone(w,d,e)||(tot(get(w,d)).n?0:ph(w).s))*((E[e].l?80:40)+60);return Math.round(x/60)};
+const hm=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+let pick=11;
+function grafica(A){
+ const now=day(lun(new Date())),W=Array.from({length:12},(_,i)=>{const x=add(now,(i-11)*7),k=iso(x),a=A.filter(z=>lun(day(z.g.on))==k);return{x,n:a.length,m:a.reduce((q,z)=>q+(+z.g.min||0),0)}});
+ const sv=$('#ch'),top0=Math.max(...W.map(z=>z.m)),st=[30,60,120,180,240,300,600].find(z=>z*2>=top0)||Math.ceil(top0/120)*60,mx=st*2;
+ const dm=x=>x.getDate()+' '+MC[x.getMonth()];
+ const draw=()=>{const w=sv.clientWidth;if(!w)return;const R0=52,X=i=>8+i*(w-R0-16)/11,Y=m=>14+(1-m/mx)*172,P=W.map((z,i)=>X(i)+' '+Y(z.m)).join('L');let last='';
+  const p=W[pick];$('#sel').innerHTML=`<span>${pick==11?'Esta semana':'Do '+dm(p.x)+' ao '+dm(add(p.x,6))}<b>${hm(p.m)}</b></span><span>Adestramentos<b>${p.n}</b></span>`;
+  sv.innerHTML=[0,st,mx].map(m=>`<path d="M0 ${Y(m)}H${w-R0}" stroke="var(--line)"/><text x="${w}" y="${Y(m)+5}" text-anchor="end">${m<60?m+(m?' min':''):m/60+' h'}</text>`).join('')
+  +`<path d="M${X(0)} ${Y(0)}L${P}L${X(11)} ${Y(0)}Z" fill="var(--g)" opacity=".16"/><path d="M${X(pick)} 14V${Y(0)}" stroke="var(--ink)" stroke-width="1.5"/><path d="M${P}" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-linejoin="round"/>`
+  +W.map((z,i)=>`<circle cx="${X(i)}" cy="${Y(z.m)}" r="${i==pick?7:4.5}" fill="${i==pick?'var(--g)':'var(--bg)'}" stroke="${i==pick?'var(--bg)':'var(--g)'}" stroke-width="2.5"/>`).join('')
+  +W.map((z,i)=>{const t=MC[z.x.getMonth()],o=t!=last&&(i||W[1].x.getMonth()==z.x.getMonth())&&i<11;last=t;return o?`<text x="${X(i)}" y="216" text-anchor="${i?'middle':'start'}">${t}</text>`:''}).join('')};
+ const at=e=>{const r=sv.getBoundingClientRect(),i=Math.max(0,Math.min(11,Math.round((e.clientX-r.left-8)/((r.width-68)/11))));if(i!=pick){pick=i;draw()}};
+ sv.onclick=at;sv.onpointermove=at;sv.onkeydown=e=>{const v={ArrowLeft:-1,ArrowRight:1}[e.key];if(v){e.preventDefault();pick=Math.max(0,Math.min(11,pick+v));draw()}};
+ $('#tb').innerHTML=[...W].reverse().map(z=>`<span>Semana do ${dm(z.x)}</span><span>${hm(z.m)}</span><span>${ent(z.n)}</span>`).join('');
+ const ro=new ResizeObserver(()=>sv.isConnected?draw():ro.disconnect());ro.observe(sv);draw()}
+function fin(w,d){
+ const c=D[d],g=get(w,d),k=T[c].k,t=iso(new Date()),t2=tot(g),q=racha(),dur=g.t1?Math.round((g.t1-g.t0)/6e4):0,m=g.min??(k?mins(w,d):dur>=15&&dur<=180?dur+5:est(w,d));
+ $('#fin').innerHTML=`<div class="fin ${c}">${g.done?raposo('festa'):''}<h2>${g.done?'Adestramento feito':'Remataches?'}</h2>${g.done?`<p role="status"><b>${q.n?fuego(1)+' Levas '+sem(q.n)+(q.n==1?' seguida.':' seguidas.'):'Gardado no teu historial.'}</b> ${q.now?'Esta semana: '+ent(q.wk)+'.':''}</p>${t2.n?`<div class="num"><div><b>${t2.n}</b><span>series</span></div><div><b>${t2.r}</b><span>repeticións</span></div>${t2.k?`<div><b>${t2.k.toLocaleString('es-ES')}</b><span>quilos movidos, aprox.</span></div>`:''}</div>`:''}`:''}
+ <div class="two"><label class="f" for="mi">Minutos${k?'':', aprox.'}<input id="mi" type="number" inputmode="numeric" min="0" max="600" value="${esc(m)}"></label><label class="f" for="on">Día<input id="on" type="date" max="${t}" value="${esc(g.on&&g.done?g.on:t)}"></label></div>
+ <button class="full" id="dn">${g.done?'Ver o meu progreso':'Marcar como feito'}</button>${g.done?'<button id="un" style="width:100%;margin-top:10px">Quitar a marca</button>':''}</div>`;
+ let own=0;const okd=v=>/^\d{4}-/.test(v)&&v<=iso(new Date());
+ $('#mi').oninput=e=>{mut(w,d).min=e.target.value;save()};
+ $('#on').onchange=e=>{own=1;if(!okd(e.target.value)){own=0;e.target.value=g.on&&g.done?g.on:iso(new Date());return}if(get(w,d).done){mut(w,d).on=e.target.value;save();fin(w,d)}};
+ $('#dn').onclick=()=>{if(g.done)return location.hash='progreso';const l=mut(w,d);l.done=true;l.min=$('#mi').value;l.on=own?$('#on').value:iso(new Date());save();dia(w,d);$('#fin').scrollIntoView({block:'center'})};
+ if(g.done)$('#un').onclick=()=>{const l=mut(w,d);l.done=false;delete l.on;save();dia(w,d);$('#fin').scrollIntoView({block:'center'})}}
+let mes=0;
+function progreso(){
+ const q=racha(),A=q.A,n=new Date(),M=new Date(n.getFullYear(),n.getMonth()+mes,1),t=iso(n),by={};A.forEach(a=>by[a.g.on]=a.c);
+ const sinm=A.filter(a=>!+a.g.min).length,kg=A.reduce((x,a)=>x+tot(a.g).k,0),mt=A.reduce((x,a)=>x+(+a.g.min||0),0),h=Math.floor(mt/60),f0=day(lun(M)),cells=[];
+ for(let x=f0;x<=new Date(M.getFullYear(),M.getMonth()+1,0);x=add(x,7)){for(let i=0;i<7;i++){const y=add(x,i),k=iso(y);cells.push(`<span class="${y.getMonth()!=M.getMonth()?'off':by[k]?'x '+by[k]:''} ${k==t?'hoy':''}" ${by[k]?`aria-label="${y.getDate()}, ${T[by[k]].n}"`:''}>${y.getDate()}</span>`)}cells.push(`<span ${q.W.has(iso(x))?'aria-label="Semana con adestramento"':''}>${q.W.has(iso(x))?fuego(1):''}</span>`)}
+ const sc=z=>(+z.k||0)*1e4+BANDS.indexOf(z.b)*100+(+z.r||0),bs=a=>a.reduce((x,z)=>sc(z)>sc(x)?z:x);
+ const ex=Object.keys(E).map(e=>{const p=past(e,99,9);return p.length?{e,a:bs(p[p.length-1].s),z:bs(p[0].s),n:p.length}:0}).filter(Boolean);
+ app.innerHTML=head('R',null,q.n?fuego(1)+' '+sem(q.n)+(q.n==1?' seguida':' seguidas'):'Empeza a túa racha',keep(q))+`<div class="w">${warn()}<section class="gr"><h2>Tempo adestrado</h2><div class="sel" id="sel" aria-live="polite"></div><svg id="ch" tabindex="0" role="img" aria-label="Tempo adestrado en cada unha das últimas 12 semanas. Usa as frechas para cambiar de semana."></svg><p class="mut" style="margin:6px 0 0">Últimas 12 semanas. Toca un punto para ver esa semana.${sinm?' '+(sinm==1?'Hai 1 adestramento sen minutos: ábreo':'Hai '+sinm+' adestramentos sen minutos: ábreos')+' abaixo para poñelos.':''}</p><details><summary>Ver en números</summary><div class="tb" id="tb"></div></details></section>
+ <div class="num" style="margin-top:24px"><div><b>${A.length}</b><span>${A.length==1?'adestramento':'adestramentos'} en total</span></div><div><b>${h?h+' h ':''}${mt%60} min</b><span>de exercicio en total</span></div><div><b>${q.best}</b><span>${q.best==1?'semana':'semanas'}, a túa mellor racha</span></div><div><b>${kg.toLocaleString('es-ES')}</b><span>quilos movidos, aprox.</span></div></div>
+ <div class="nav"><button id="pm" aria-label="Mes anterior">‹</button><h2>${MES[M.getMonth()].replace(/^./,x=>x.toUpperCase())+' de '+M.getFullYear()}</h2><button id="nm" aria-label="Mes seguinte" ${mes>=0?'disabled':''}>›</button></div>
+ <div class="cal">${['L','M','M','X','V','S','D',''].map(x=>`<span class="h">${x}</span>`).join('')}${cells.join('')}</div>
+ <div class="key">${[['A','Inferior'],['B','Superior'],['C','Completo'],['P','Cardio']].map(([c,x])=>`<span class="${c}"><i></i>${x}</span>`).join('')}</div><p class="mut" style="margin-top:8px">Unha semana suma á racha se ten polo menos un adestramento.</p>
+ <h2>O teu avance por exercicio</h2>${ex.length?ex.map(x=>`<div class="act"><b>${E[x.e].n}</b><p class="mut">${x.n>1?esc(val(x.a))+' <b style="color:var(--ink)">→ '+esc(val(x.z))+'</b>':esc(val(x.z))+'. Primeira vez.'}</p></div>`).join(''):'<p class="mut">Cando apuntes series, aquí verás a mellor do teu primeiro día e a mellor do último.</p>'}
+ <h2>Adestramentos feitos</h2>${A.length?A.map((a,i)=>{const z=tot(a.g),m=+a.g.min;return`<${a.r==S.round?`a href="#dia-${a.w}-${a.d}"`:'div'} class="b row" ${i>14?'hidden style="display:none"':''}><span class="chip ${a.c}">${MC[day(a.g.on).getMonth()]}<b>${day(a.g.on).getDate()}</b></span><span>${T[a.c].n}<small>${[m?m+' min':'',z.n?z.n+' series, '+z.r+' repeticións':'',z.k?z.k.toLocaleString('es-ES')+' kg':''].filter(Boolean).join(' · ')||'Sen datos apuntados'}</small></span><span></span></${a.r==S.round?'a':'div'}>`}).join('')+(A.length>15?'<button id="all" style="width:100%;margin-top:16px">Ver todos</button>':''):'<p class="mut">Ao rematar un adestramento, toca «Marcar como feito» e aparecerá aquí.</p>'}</div>`;
+ grafica(A);const mv=x=>{mes+=x;const y=scrollY;progreso();scrollTo(0,y)};$('#pm').onclick=()=>mv(-1);$('#nm').onclick=()=>mv(1);
+ if($('#all'))$('#all').onclick=e=>{app.querySelectorAll('.row[hidden]').forEach(x=>{x.hidden=false;x.style.display=''});e.target.remove()}}
+function ej(w,d,i){
+ const c=D[d],L=T[c].e,e=L[i],x=E[e],f=ph(w),h=past(e,w,d),last=h[0]?.s||[],[lo,hi]=rg(e),up=h[0]&&top(e,h[0].w,h[0].s),nb=up&&!x.sin&&last[0].b?nextB(last[last.length-1]):null;
+ const cur=j=>{const a=get(w,d).sets?.[e]||[];if(a[j])return a[j];const l=last[j]||last[last.length-1],r=up||!l?.r?lo:l.r;for(let q=j-1;q>=0;q--)if(a[q])return{b:a[q].b,k:a[q].k,r};return nb?{b:nb,k:S.bands[nb]??'',r}:l?{b:l.b,k:l.k,r}:{b:x.sin?'Sin banda':'',k:'',r}};
+ app.innerHTML=head(c,['dia-'+w+'-'+d,T[c].n],x.n,x.m+'. Exercicio '+(i+1)+' de '+L.length+'.')+
+ `<div class="w"><h2>Como se fai</h2><ol>${x.p.map(p=>`<li>${p}</li>`).join('')}</ol><div class="tip">${x.c}</div><a class="b" href="${yt(x.v)}" target="_blank" rel="noopener">Ver vídeo en YouTube</a>
+ <h2>As túas series</h2>${up?`<div class="go2"><b>Hoxe toca subir.</b> ${upMsg(e,last[last.length-1])}</div>`:''}<p><b>De ${f.s} a ${f.S} series, de ${lo} a ${hi} repeticións${x.l?' por lado':''}.</b> Cando fagas as ${f.S} series con ${hi}, ${x.sin?'pasa á versión máis difícil':'sobe de banda'}.</p>
+ <p class="mut">Cambia as repeticións polas que fixeches de verdade e marca a serie.</p>
+ ${Array.from({length:f.S},(_,j)=>{const s=cur(j);return`<div class="set"><strong>Serie ${j+1} <span>${j>=f.s?'se che quedan forzas':''}</span></strong>${last[j]?`<div class="ult">A última vez: <b>${esc(val(last[j])||'feita, sen datos')}</b></div>`:''}<label for="b${j}">Banda<select id="b${j}" data-j="${j}"><option value="">Elixir</option>${BANDS.map(b=>`<option value="${b}" ${b==s.b?'selected':''}>${BN[b]}</option>`).join('')}</select></label><label for="k${j}">Quilos<input id="k${j}" data-j="${j}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" value="${esc(s.k)}"></label><label for="r${j}">Reps<input id="r${j}" data-j="${j}" type="number" inputmode="numeric" min="0" max="99" value="${esc(s.r)}"></label><button class="ck" id="c${j}" data-j="${j}" aria-label="Serie ${j+1} feita" aria-pressed="${!!s.ok}">${chk}</button></div>`}).join('')}
+ <div class="go2" id="mx" role="status" hidden></div>${h.length?`<h2>Veces anteriores</h2><div class="hist">${h.slice(0,6).map(q=>`<span class="mut">${q.r!=S.round?'Volta '+q.r+', s':'S'}emana ${q.w}</span><span>${q.s.map(z=>esc(val(z)||'Feita')).join(' / ')}</span>`).join('')}</div>`:''}
+ <div class="two"><button id="pv" ${i?'':'disabled'}>‹ Anterior</button><button id="nx" class="full">${i<L.length-1?'Seguinte ›':'Rematar'}</button></div></div>`;
+ const put=(j,o)=>{const l=mut(w,d);l.sets??={};const a=l.sets[e]??=[];a[j]={b:$('#b'+j).value,k:$('#k'+j).value,r:$('#r'+j).value,ok:a[j]?.ok||false,...o};save();mx()};
+ const mx=()=>{const a=(get(w,d).sets?.[e]||[]).filter(z=>z?.ok),t=top(e,w,a);$('#mx').hidden=!t;if(t)$('#mx').innerHTML='<b>Chegaches ao máximo. A próxima vez:</b> '+upMsg(e,a[a.length-1])};mx();
+ const spread=j=>{for(let q=j+1;q<f.S;q++)if(!get(w,d).sets?.[e]?.[q]){const s=cur(q);$('#b'+q).value=s.b||'';$('#k'+q).value=s.k??''}};
+ app.querySelectorAll('.set select').forEach(b=>b.onchange=()=>{const j=+b.dataset.j,k=S.bands[b.value];$('#k'+j).value=b.value=='Sin banda'?'':k??'';put(j);spread(j)});
+ app.querySelectorAll('.set input').forEach(b=>b.oninput=()=>{const j=+b.dataset.j;put(j);spread(j)});
+ app.querySelectorAll('.ck').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,v=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',v);put(j,{ok:v});if(v){const l=mut(w,d);l.t0??=Date.now();l.t1=Date.now();save()}spread(j);v&&exDone(w,d,e)<f.S?rest():stop()});
+ $('#pv').onclick=()=>location.hash=`ej-${w}-${d}-${i-1}`;$('#nx').onclick=()=>{if(i<L.length-1)return location.hash=`ej-${w}-${d}-${i+1}`;end=1;location.hash=`dia-${w}-${d}`}}
+function ajustes(m=''){
+ app.innerHTML=head('R',null,'Axustes','')+`<div class="w">${m?`<div class="tip" role="status">${m}</div>`:''}
+ <h2>Luns no que empezas</h2><input type="date" id="st" value="${S.start}"><p class="mut" style="margin-top:8px">Se elixes outro día, úsase o luns desa semana.</p>
+ <h2>As túas bandas</h2><p class="mut">Mira os quilos que pon en cada banda. Cada marca é distinta. Ao elixir a cor nunha serie, os quilos énchense sós.</p>${BANDS.slice(1).map((b,i)=>`<div class="two" style="align-items:center;margin-top:10px"><label for="bd${i}">${BN[b]}</label><input id="bd${i}" data-b="${b}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" value="${esc(S.bands[b])}"></div>`).join('')}
+ <h2>Enviar o progreso</h2><p class="mut">Copia un resumo da volta actual e pégao no WhatsApp.</p><button id="cr">Copiar resumo</button>
+ <h2>Copia de seguridade</h2><p class="mut">Os datos gárdanse só neste móbil e neste navegador. Para non perdelos, ou para cambiar de móbil, copia este texto e gárdao.</p><button id="cb">Copiar datos</button><label class="f" for="tx" style="display:block;margin-top:18px">Pegar unha copia para recuperala</label><textarea id="tx" rows="3"></textarea><button id="rb" style="margin-top:8px">Recuperar datos</button>
+ <h2>Axuda</h2>${avSeg(1)}${avInst(1)}<h2>Outra volta</h2><p class="mut">Volve á semana 1 o próximo luns. O que apuntaches consérvase.</p><button id="nr">Empezar outra volta</button></div>`;
+ const cp=async t=>{try{await navigator.clipboard.writeText(t);ajustes('Copiado. Xa o podes pegar.')}catch{$('#tx').value=t;$('#tx').focus();$('#tx').select()}};
+ $('#st').onchange=e=>{if(!e.target.value)return;const x=day(e.target.value);S.start=iso(add(x,-((x.getDay()+6)%7)));save();ajustes('Empezas o '+fmt(day(S.start))+'.')};
+ app.querySelectorAll('[data-b]').forEach(n=>n.oninput=()=>{S.bands[n.dataset.b]=n.value;save()});
+ $('#cb').onclick=()=>cp(JSON.stringify(S));
+ $('#cr').onclick=()=>{const o=[];for(let w=1;w<9;w++)D.forEach((c,d)=>{const g=get(w,d);if(T[c].k&&g.done)o.push(`Semana ${w}, ${DN[d]}: ${T[c].n.toLowerCase()}, ${g.min} min`);if(T[c].e){const r=Object.keys(g.sets||{}).filter(e=>E[e]&&exDone(w,d,e)).map(e=>'- '+E[e].n+': '+g.sets[e].filter(s=>s?.ok).map(s=>val(s)||'feita').join(' / '));if(r.length)o.push(`Semana ${w}, ${DN[d]}: ${T[c].n}\n${r.join('\n')}`)}});const q=racha();cp(o.length?`Racha: ${sem(q.n)}. Total: ${ent(q.A.length)}.\n\n${o.join('\n\n')}`:'Aínda non hai adestramentos apuntados.')};
+ $('#rb').onclick=()=>{try{const x=JSON.parse($('#tx').value);if(!/^\d{4}-\d\d-\d\d$/.test(x.start)||!x.log||typeof x.log!='object')throw 0;S={start:x.start,round:+x.round||1,bands:x.bands||{},log:x.log,hid:S.hid};fix();ajustes('Datos recuperados.')}catch{ajustes('Ese texto non é unha copia válida. Non se cambiou nada.')}};
+ let sure=0;$('#nr').onclick=e=>{if(!sure++){e.target.textContent='Toca outra vez para confirmar';return}const n=new Date();S.round++;S.start=iso(add(n,(8-n.getDay())%7));save();ajustes('Nova volta. Empezas o '+fmt(day(S.start))+'.')}}
+// ---------- DESCANSO ----------
+let iv,end=0;const R=$('#rest'),stop=()=>{clearInterval(iv);R.hidden=true};
+const rest=()=>{clearInterval(iv);const z=Date.now()+6e4;$('#rm').textContent=SE[se++%SE.length];R.hidden=false;const u=()=>{const s=Math.ceil((z-Date.now())/1e3);if(s<=0)return stop();$('#rt').textContent=s};u();iv=setInterval(u,250)};
+$('#rx').onclick=stop;
+// ---------- NAVEGACIÓN ----------
+function go(){stop();const[n,a,b,c]=location.hash.slice(1).split('-');const cu=n=='progreso'||n=='ajustes'?n:n=='dia'||n=='ej'?'':'hoy';document.querySelectorAll('#nav a').forEach(x=>x.dataset.n==cu?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));const w=+a,d=+b,i=+c,vw=w>=1&&w<=8&&w%1==0,vd=vw&&D[d];
+ if(n=='ajustes')ajustes();else if(n=='progreso'){mes=0;pick=11;progreso()}else if(n=='ej'&&vd&&T[D[d]].e?.[i])ej(w,d,i);else if(n=='dia'&&vd)dia(w,d);else semana(n=='semana'&&vw?w:0);
+ scrollTo(0,n=='semana'&&vw?Math.max(0,$('.nav').offsetTop-20):0);if(end&&$('#fin'))$('#fin').scrollIntoView({block:'center'});end=0}
+addEventListener('hashchange',go);go();
+}</script></body></html>
