@@ -33,6 +33,12 @@ header button,header a.b{border-color:currentColor;color:inherit;min-height:40px
 header a.b.go{background:var(--t);color:var(--c);border:0;margin-top:20px;font-weight:700;font-size:17px;min-height:48px;padding-inline:24px}
 header.C a.b.go{color:#ffcb1f}
 header>svg{display:block;width:100%;height:40px;margin-top:8px}
+/* pasos */
+.ps{border-radius:12px;background:var(--soft);margin-top:14px;padding:12px 16px 14px;--g:light-dark(#0b7a75,#35b8ae)}.ps .l1{display:flex;align-items:center;gap:12px}.ps .l1 svg{width:28px;height:28px;flex:none;fill:var(--g)}.ps .l1 b{font-size:23px;line-height:1.1}.ps .l1 span{flex:1}.ps .l1 button{min-height:44px;padding-inline:11px;font-size:15px}
+.pf{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.pf .full{width:auto}.ps .lk{border:0;padding:0;min-height:44px;font-size:14px;font-weight:400;text-decoration:underline;justify-content:flex-start}.ps .er{margin:6px 0 0;font-size:14px;font-weight:700}
+.bar{height:10px;border-radius:5px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--g)}
+.pb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:210px;margin-top:10px;position:relative;--g:light-dark(#0b7a75,#35b8ae)}.pb button{border:0;border-radius:8px;padding:0 0 6px;min-height:0;display:grid;grid-template-rows:1fr auto;gap:6px;font-size:14px;font-weight:400;color:var(--mut)}.pb button:disabled{opacity:.45}.pb button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:700}
+.pb .cx{align-self:stretch;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:13px}.pb .cx i{width:24px;border-radius:4px 4px 0 0;background:var(--g);flex:none}.pb em{font-style:normal;line-height:1.2;padding:0 2px;background:var(--bg);position:relative;z-index:1}.pb [aria-pressed=true] em{background:var(--soft)}.pb .ml{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);pointer-events:none}
 /* avisos */
 .av{border-radius:14px;background:var(--soft);margin-top:14px;position:relative}.av.am{background:#ffcb1f;color:#17181c}.av summary{list-style:none;text-decoration:none;font-size:16px;font-weight:500;line-height:1.3;min-height:48px;padding:7px 14px;gap:12px}.av summary::-webkit-details-marker{display:none}
 .av summary svg{width:24px;height:24px;flex:none}.av .fl{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.av .ti{flex:1}.av details[open] .fl{transform:rotate(180deg)}.av.pe summary{padding-right:62px}
@@ -131,7 +137,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ok=false}}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!S||!S.start){const n=new Date();S={start:iso(add(n,(8-n.getDay())%7)),round:1,bands:{},log:{}}}
 // Cada entreno hecho guarda su día (on). Completa los apuntados con versiones anteriores.
-const fix=()=>{const t=iso(new Date());for(const[k,g]of Object.entries(S.log)){const[r,w,d]=k.split('-').map(Number),e=T[D[d]]?.e;if(!g.done&&g.done!==false&&!g.t0&&e&&e.every(x=>(g.sets?.[x]||[]).filter(z=>z?.ok).length>=ph(w).s))g.done=true;if(g.done&&!g.on){const p=iso(add(day(S.start),(w-1)*7+d));g.on=r==S.round&&p<t?p:t}}save()};
+S.pasos??={};
+const fix=()=>{S.pasos??={};const t=iso(new Date());for(const[k,g]of Object.entries(S.log)){const[r,w,d]=k.split('-').map(Number),e=T[D[d]]?.e;if(!g.done&&g.done!==false&&!g.t0&&e&&e.every(x=>(g.sets?.[x]||[]).filter(z=>z?.ok).length>=ph(w).s))g.done=true;if(g.done&&!g.on){const p=iso(add(day(S.start),(w-1)*7+d));g.on=r==S.round&&p<t?p:t}}save()};
 fix();
 const id=(w,d)=>S.round+'-'+w+'-'+d;
 const get=(w,d)=>S.log[id(w,d)]||{};
@@ -193,6 +200,41 @@ const avInst=ax=>!ax&&(S.hid?.inst||navigator.standalone||matchMedia('(display-m
  <ol data-pa="1" ${andr?'':'hidden'}><li>Abre esta páxina en <b>Chrome</b>.</li><li>Toca os <b>tres puntos</b> de arriba.</li><li>Escolle <b>Engadir á pantalla de inicio</b>. Co móbil en castelán, pon «Añadir a pantalla de inicio».</li></ol><button class="full" data-ins ${andr&&pide?'':'hidden'}>Instalar agora</button>
  <p style="margin:10px 0 0"><b>Faino antes de apuntar nada</b> e entra sempre desde a icona, porque a icona e o navegador poden gardar os datos por separado.</p></div></details>${ax?'':'<button class="x" data-hid="inst" aria-label="Pechar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button>'}</div>`;
 app.addEventListener('click',e=>{if(e.target.closest('[data-ins]')&&pide){pide.prompt();return}const h=e.target.closest('[data-hid]'),o=e.target.closest('[data-os]');if(h){(S.hid??={})[h.dataset.hid]=1;save();h.closest('.av').remove()}if(o){const v=o.closest('.av');v.querySelectorAll('[data-os]').forEach(x=>x.setAttribute('aria-pressed',x==o));v.querySelectorAll('[data-pa]').forEach(x=>x.hidden=x.dataset.pa!=o.dataset.os)}});
+// ---------- PASOS ---------- S.pasos: {'AAAA-MM-DD': número}; S.meta: obxectivo diario. Non contan para a racha.
+const nf=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.'),hoxe=()=>iso(new Date());
+const media=ds=>{const v=ds.map(d=>S.pasos[d]).filter(x=>x>0);return{n:v.length,m:v.length?v.reduce((a,b)=>a+b)/v.length:0}};
+const suxire=()=>{if(S.meta||S.nometa)return 0;const q=media(Object.keys(S.pasos).filter(d=>d<hoxe()).sort().slice(-14));return q.n>=7?{m:q.m,o:Math.ceil(q.m*1.05/500)*500}:0};
+const PE='<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="8" cy="7.500" rx="3.600" ry="5"/><path d="M5.200 13.800h5.200c.300 2.500-.500 4.200-2.500 4.200s-2.900-1.700-2.700-4.200z"/><ellipse cx="16.500" cy="10.500" rx="3.400" ry="4.800"/><path d="M14 16.600h5c.200 2.400-.600 4-2.500 4s-2.700-1.600-2.500-4z"/></svg>';
+const dNome=d=>d==hoxe()?'hoxe':d==iso(add(new Date(),-1))?'onte':fmt(day(d));
+const barra=v=>S.meta?`<div class="bar"><i style="width:${Math.min(100,v/S.meta*100)}%"></i></div>`:'';
+// Formulario común. fixo: día concreto (Progreso); sen el, hoxe con opción doutro día (Inicio)
+function pasos(el,fixo,feito){
+ let ed=0,outro=0,dt=fixo||'';const cur=()=>fixo||(outro?dt:hoxe());
+ const pinta=(msg='')=>{const d=cur(),v=S.pasos[d],su=fixo?0:suxire(),frm=ed||!v;
+  el.innerHTML=`<div class="ps"><div class="l1">${PE}<span>${frm?'<b style="font-size:17px">Pasos de '+dNome(d)+'</b>':`<b>${nf(v)}</b> pasos ${d==hoxe()||dNome(d)=='onte'?dNome(d):'o '+dNome(d)}${S.meta?`<small class="mut">${v>=S.meta?'Obxectivo cumprido!':'Fáltanche '+nf(S.meta-v)+' para o obxectivo'}</small>`:''}`}</span>${frm?'':'<button data-p="ed">Cambiar</button>'}</div>${frm?'':barra(v)}
+  ${outro?`<label class="f" for="pd" style="display:block;margin-top:8px">Día</label><input id="pd" type="date" max="${hoxe()}" value="${esc(dt)}">`:''}
+  ${frm?`<form class="pf"><input id="pn" inputmode="numeric" autocomplete="off" aria-label="Número de pasos" placeholder="Por exemplo, 9.500" value="${v?nf(v):''}"><button class="full">Gardar</button></form>`:''}
+  <p class="er" role="status" ${msg?'':'hidden'}>${msg}</p>${fixo?'':`<button class="lk" data-p="ou">${outro?'Volver a hoxe':'Apuntar outro día'}</button>`}
+  ${su?`<div style="border-top:1px solid var(--line);padding-top:10px"><p>A túa media é de <b>${nf(su.m)}</b> pasos. Poñemos <b>${nf(su.o)}</b> de obxectivo?</p><div class="two" style="margin-top:0"><button data-p="si" class="full">Si, poñelo</button><button data-p="no">Agora non</button></div></div>`:''}</div>`;
+  const on=(k,f)=>{const b=el.querySelector(`[data-p=${k}]`);if(b)b.onclick=f};
+  on('ed',()=>{ed=1;pinta();el.querySelector('#pn').focus()});
+  on('ou',()=>{outro=!outro;ed=0;dt=iso(add(new Date(),-1));pinta()});
+  on('si',()=>{S.meta=su.o;save();pinta('Obxectivo posto. Podes cambialo en Axustes.')});on('no',()=>{S.nometa=1;save();pinta()});
+  if(outro)el.querySelector('#pd').onchange=e=>{const x=e.target.value;if(/^\d{4}-\d\d-\d\d$/.test(x)&&x<=hoxe()){dt=x;ed=0}pinta()};
+  if(frm)el.querySelector('form').onsubmit=e=>{e.preventDefault();const t=el.querySelector('#pn').value.trim(),x=+t.replace(/[.\s]/g,''),q=cur();if(t&&!(Number.isInteger(x)&&x>=0&&x<=150000)){const r=el.querySelector('.er');r.hidden=false;r.textContent='Pon só o número de pasos, por exemplo 9500.';return}
+   if(!x)delete S.pasos[q];else S.pasos[q]=x;save();ed=0;pinta(x?'':'Sen pasos apuntados ese día.');feito?.(x,q)}};
+ pinta()}
+let psem=0,pdia='';
+function pasosSem(){
+ const l=add(day(lun(new Date())),psem*7),W=Array.from({length:7},(_,i)=>iso(add(l,i))),q=media(W),p=media(W.map(d=>iso(add(day(d),-7)))),df=Math.round(q.m-p.m),t=hoxe();if(!W.includes(pdia))pdia=psem?W[6]:t;
+ const mx=Math.max(S.meta||0,...W.map(d=>S.pasos[d]||0),1000)*1.02,H=150,all=Object.entries(S.pasos),best=all.length?all.reduce((a,b)=>b[1]>a[1]?b:a):0,mm=t.slice(0,7),tm=all.filter(([d])=>d.startsWith(mm)).reduce((a,b)=>a+b[1],0),k=v=>(v/1000).toFixed(1).replace('.',',');
+ const el=$('#psem');el.innerHTML=`<div class="nav" style="margin-top:4px"><button data-w="-1" aria-label="Semana anterior">‹</button><span>${l.getDate()} ${MC[l.getMonth()]} – ${day(W[6]).getDate()} ${MC[day(W[6]).getMonth()]}</span><button data-w="1" aria-label="Semana seguinte" ${psem>=0?'disabled':''}>›</button></div>
+ <div class="sel"><span>Media ao día<b>${q.n?nf(q.m):'–'}</b></span>${q.n&&p.n?`<span>Fronte á anterior<b>${df>0?'+':df<0?'−':''}${nf(Math.abs(df))}</b></span>`:''}</div>
+ <div class="pb">${S.meta?`<span class="ml" style="bottom:${29+S.meta/mx*H}px"></span>`:''}${W.map((d,i)=>{const v=S.pasos[d];return`<button data-d="${d}" ${d>t?'disabled':''} aria-pressed="${d==pdia}" aria-label="${fmt(day(d))}: ${v?nf(v)+' pasos':'sen apuntar'}"><span class="cx">${v?'<em>'+k(v)+`</em><i style="height:${Math.max(3,v/mx*H)}px"></i>`:''}</span>${DN[i].slice(0,3)}</button>`}).join('')}</div>
+ <p class="mut" style="margin:6px 0 0">En miles de pasos.${S.meta?' A liña é o teu obxectivo: '+nf(S.meta)+'.':''} Toca un día para apuntalo ou cambialo.</p><div id="pform"></div>
+ ${all.length?`<div class="num" style="margin-top:18px"><div><b>${nf(best[1])}</b><span>o teu mellor día, ${day(best[0]).getDate()} ${MC[day(best[0]).getMonth()]}</span></div><div><b>${nf(tm)}</b><span>pasos en ${MES[+mm.slice(5)-1]}</span></div></div>`:''}`;
+ pasos($('#pform'),pdia,()=>pasosSem());
+ el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{psem+=+b.dataset.w;pdia='';pasosSem()});el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{pdia=b.dataset.d;pasosSem()})}
 // ---------- PANTALLAS ----------
 function semana(w){
  const n=today(),t=D[n.d],nn=n.end?'R':t,first=!w;w=w||n.w;const f=ph(w);
@@ -200,10 +242,11 @@ function semana(w){
  const ante=n.pre?'O luns '+day(S.start).getDate()+' empezas con':isDone(n.w,n.d)?'Hoxe xa fixeches':'Que toca hoxe?';
  const feito=isDone(n.w,n.d);
  app.innerHTML=heroe(nn,n.end?'':ante,n.end?'8 semanas completadas':T[t].n,n.end?'Podes empezar outra volta en Axustes.':T[t].e?MU[t]+T[t].e.length+' exercicios.':sum(n.w,n.d)+'.',n.end||t=='R'?'':`<a class="b go" href="#dia-${n.w}-${n.d}">${n.pre?'Ver exercicios':feito?'Ver outra vez':'Empezar'}</a>`,fk[fr%fk.length],n.end||feito?'festa':n.pre?'ola':t=='R'?'durme':T[t].k?'ruta':'banda')+
- `<div class="w">${warn()}${avInst()}${(q=>`<a class="b rac" href="#progreso"><b style="display:flex;align-items:center;gap:8px">${fuego(q.n)}${q.n}</b><span>${q.n==1?'semana seguida':'semanas seguidas'}<small class="mut">${keep(q)}</small></span><span style="flex:none" aria-hidden="true">›</span></a>`)(racha())}<div class="nav"><button id="pw" aria-label="Semana anterior" ${w<2?'disabled':''}>‹</button><h2>Semana ${w} de 8</h2><button id="nw" aria-label="Semana seguinte" ${w>7?'disabled':''}>›</button></div>
+ `<div class="w">${warn()}${avInst()}${(q=>`<a class="b rac" href="#progreso"><b style="display:flex;align-items:center;gap:8px">${fuego(q.n)}${q.n}</b><span>${q.n==1?'semana seguida':'semanas seguidas'}<small class="mut">${keep(q)}</small></span><span style="flex:none" aria-hidden="true">›</span></a>`)(racha())}<div id="pasos"></div><div class="nav"><button id="pw" aria-label="Semana anterior" ${w<2?'disabled':''}>‹</button><h2>Semana ${w} de 8</h2><button id="nw" aria-label="Semana seguinte" ${w>7?'disabled':''}>›</button></div>
  <p class="mut" style="text-align:center"><b>${f.n}.</b> ${f.t}</p>
  ${D.map((c,d)=>{const x=date(w,d),h=!n.pre&&!n.end&&w==n.w&&d==n.d,dn=isDone(w,d),p=T[c].e?prog(w,d):0,tag=c=='R'?'div':'a';return`<${tag} class="b row ${h?'now':''}" ${c=='R'?'':`href="#dia-${w}-${d}"`}><span class="chip ${c}">${DN[d].slice(0,3)}<b>${x.getDate()}</b></span><span>${T[c].n}<small>${sum(w,d)}</small></span><span class="st ${dn?'d':''}">${dn?tick:p?p+' de '+T[c].e.length:h?'Hoxe':''}</span></${tag}>`}).join('')}
  <p class="mut" style="margin-top:14px">Un día non podes? Faino ao seguinte. Deixa polo menos un día entre dous adestramentos de forza.</p></div>`;
+ pasos($('#pasos'),'',(x,d)=>{if(!x)return;$('#bub').textContent=S.meta&&x>=S.meta?'Vaia camiñada! Obxectivo cumprido!':'Apuntado! Que ben camiñas!';const v=$('#fb .fox');v.classList.remove('jp');v.getBoundingClientRect();v.classList.add('jp')});
  $('#fb').onclick=e=>{fr++;$('#bub').textContent=fk[fr%fk.length];const v=$('#fb .fox');v.classList.remove('jp');v.getBoundingClientRect();v.classList.add('jp')};
  $('#pw').onclick=()=>location.hash='semana-'+(w-1);$('#nw').onclick=()=>location.hash='semana-'+(w+1)}
 function dia(w,d){
@@ -252,13 +295,14 @@ function progreso(){
  const sc=z=>(+z.k||0)*1e4+BANDS.indexOf(z.b)*100+(+z.r||0),bs=a=>a.reduce((x,z)=>sc(z)>sc(x)?z:x);
  const ex=Object.keys(E).map(e=>{const p=past(e,99,9);return p.length?{e,a:bs(p[p.length-1].s),z:bs(p[0].s),n:p.length}:0}).filter(Boolean);
  app.innerHTML=head('R',null,q.n?fuego(1)+' '+sem(q.n)+(q.n==1?' seguida':' seguidas'):'Empeza a túa racha',keep(q))+`<div class="w">${warn()}<section class="gr"><h2>Tempo adestrado</h2><div class="sel" id="sel" aria-live="polite"></div><svg id="ch" tabindex="0" role="img" aria-label="Tempo adestrado en cada unha das últimas 12 semanas. Usa as frechas para cambiar de semana."></svg><p class="mut" style="margin:6px 0 0">Últimas 12 semanas. Toca un punto para ver esa semana.${sinm?' '+(sinm==1?'Hai 1 adestramento sen minutos: ábreo':'Hai '+sinm+' adestramentos sen minutos: ábreos')+' abaixo para poñelos.':''}</p><details><summary>Ver en números</summary><div class="tb" id="tb"></div></details></section>
- <div class="num" style="margin-top:24px"><div><b>${A.length}</b><span>${A.length==1?'adestramento':'adestramentos'} en total</span></div><div><b>${h?h+' h ':''}${mt%60} min</b><span>de exercicio en total</span></div><div><b>${q.best}</b><span>${q.best==1?'semana':'semanas'}, a túa mellor racha</span></div><div><b>${kg.toLocaleString('es-ES')}</b><span>quilos movidos, aprox.</span></div></div>
+ <section class="gr"><h2>Pasos</h2><div id="psem"></div></section><h2>En total</h2>
+ <div class="num"><div><b>${A.length}</b><span>${A.length==1?'adestramento':'adestramentos'}</span></div><div><b>${h?h+' h ':''}${mt%60} min</b><span>de exercicio</span></div><div><b>${q.best}</b><span>${q.best==1?'semana':'semanas'}, a túa mellor racha</span></div><div><b>${kg.toLocaleString('es-ES')}</b><span>quilos movidos, aprox.</span></div></div>
  <div class="nav"><button id="pm" aria-label="Mes anterior">‹</button><h2>${MES[M.getMonth()].replace(/^./,x=>x.toUpperCase())+' de '+M.getFullYear()}</h2><button id="nm" aria-label="Mes seguinte" ${mes>=0?'disabled':''}>›</button></div>
  <div class="cal">${['L','M','M','X','V','S','D',''].map(x=>`<span class="h">${x}</span>`).join('')}${cells.join('')}</div>
- <div class="key">${[['A','Inferior'],['B','Superior'],['C','Completo'],['P','Cardio']].map(([c,x])=>`<span class="${c}"><i></i>${x}</span>`).join('')}</div><p class="mut" style="margin-top:8px">Unha semana suma á racha se ten polo menos un adestramento.</p>
+ <div class="key">${[['A','Inferior'],['B','Superior'],['C','Completo'],['P','Cardio']].map(([c,x])=>`<span class="${c}"><i></i>${x}</span>`).join('')}</div><p class="mut" style="margin-top:8px">Unha semana suma á racha se ten polo menos un adestramento. Os pasos van á parte.</p>
  <h2>O teu avance por exercicio</h2>${ex.length?ex.map(x=>`<div class="act"><b>${E[x.e].n}</b><p class="mut">${x.n>1?esc(val(x.a))+' <b style="color:var(--ink)">→ '+esc(val(x.z))+'</b>':esc(val(x.z))+'. Primeira vez.'}</p></div>`).join(''):'<p class="mut">Cando apuntes series, aquí verás a mellor do teu primeiro día e a mellor do último.</p>'}
  <h2>Adestramentos feitos</h2>${A.length?A.map((a,i)=>{const z=tot(a.g),m=+a.g.min;return`<${a.r==S.round?`a href="#dia-${a.w}-${a.d}"`:'div'} class="b row" ${i>14?'hidden style="display:none"':''}><span class="chip ${a.c}">${MC[day(a.g.on).getMonth()]}<b>${day(a.g.on).getDate()}</b></span><span>${T[a.c].n}<small>${[m?m+' min':'',z.n?z.n+' series, '+z.r+' repeticións':'',z.k?z.k.toLocaleString('es-ES')+' kg':''].filter(Boolean).join(' · ')||'Sen datos apuntados'}</small></span><span></span></${a.r==S.round?'a':'div'}>`}).join('')+(A.length>15?'<button id="all" style="width:100%;margin-top:16px">Ver todos</button>':''):'<p class="mut">Ao rematar un adestramento, toca «Marcar como feito» e aparecerá aquí.</p>'}</div>`;
- grafica(A);const mv=x=>{mes+=x;const y=scrollY;progreso();scrollTo(0,y)};$('#pm').onclick=()=>mv(-1);$('#nm').onclick=()=>mv(1);
+ grafica(A);pasosSem();const mv=x=>{mes+=x;const y=scrollY;progreso();scrollTo(0,y)};$('#pm').onclick=()=>mv(-1);$('#nm').onclick=()=>mv(1);
  if($('#all'))$('#all').onclick=e=>{app.querySelectorAll('.row[hidden]').forEach(x=>{x.hidden=false;x.style.display=''});e.target.remove()}}
 function ej(w,d,i){
  const c=D[d],L=T[c].e,e=L[i],x=E[e],f=ph(w),h=past(e,w,d),last=h[0]?.s||[],[lo,hi]=rg(e),up=h[0]&&top(e,h[0].w,h[0].s),nb=up&&!x.sin&&last[0].b?nextB(last[last.length-1]):null;
@@ -279,16 +323,18 @@ function ej(w,d,i){
 function ajustes(m=''){
  app.innerHTML=head('R',null,'Axustes','')+`<div class="w">${m?`<div class="tip" role="status">${m}</div>`:''}
  <h2>Luns no que empezas</h2><input type="date" id="st" value="${S.start}"><p class="mut" style="margin-top:8px">Se elixes outro día, úsase o luns desa semana.</p>
+ <h2>Obxectivo de pasos</h2><input id="mt" inputmode="numeric" autocomplete="off" aria-label="Obxectivo de pasos ao día" placeholder="Sen obxectivo" value="${S.meta?nf(S.meta):''}"><p class="mut" style="margin-top:8px">Pasos ao día. Déixao baleiro se non queres obxectivo.</p>
  <h2>As túas bandas</h2><p class="mut">Mira os quilos que pon en cada banda. Cada marca é distinta. Ao elixir a cor nunha serie, os quilos énchense sós.</p>${BANDS.slice(1).map((b,i)=>`<div class="two" style="align-items:center;margin-top:10px"><label for="bd${i}">${BN[b]}</label><input id="bd${i}" data-b="${b}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" value="${esc(S.bands[b])}"></div>`).join('')}
  <h2>Enviar o progreso</h2><p class="mut">Copia un resumo da volta actual e pégao no WhatsApp.</p><button id="cr">Copiar resumo</button>
  <h2>Copia de seguridade</h2><p class="mut">Os datos gárdanse só neste móbil e neste navegador. Para non perdelos, ou para cambiar de móbil, copia este texto e gárdao.</p><button id="cb">Copiar datos</button><label class="f" for="tx" style="display:block;margin-top:18px">Pegar unha copia para recuperala</label><textarea id="tx" rows="3"></textarea><button id="rb" style="margin-top:8px">Recuperar datos</button>
  <h2>Axuda</h2>${avSeg(1)}${avInst(1)}<h2>Outra volta</h2><p class="mut">Volve á semana 1 o próximo luns. O que apuntaches consérvase.</p><button id="nr">Empezar outra volta</button></div>`;
+ $('#mt').onchange=e=>{const x=+e.target.value.replace(/[.\s]/g,'');if(Number.isInteger(x)&&x>=0&&x<=150000){if(x)S.meta=x;else{delete S.meta;S.nometa=1}save()}e.target.value=S.meta?nf(S.meta):''};
  const cp=async t=>{try{await navigator.clipboard.writeText(t);ajustes('Copiado. Xa o podes pegar.')}catch{$('#tx').value=t;$('#tx').focus();$('#tx').select()}};
  $('#st').onchange=e=>{if(!e.target.value)return;const x=day(e.target.value);S.start=iso(add(x,-((x.getDay()+6)%7)));save();ajustes('Empezas o '+fmt(day(S.start))+'.')};
  app.querySelectorAll('[data-b]').forEach(n=>n.oninput=()=>{S.bands[n.dataset.b]=n.value;save()});
  $('#cb').onclick=()=>cp(JSON.stringify(S));
- $('#cr').onclick=()=>{const o=[];for(let w=1;w<9;w++)D.forEach((c,d)=>{const g=get(w,d);if(T[c].k&&g.done)o.push(`Semana ${w}, ${DN[d]}: ${T[c].n.toLowerCase()}, ${g.min} min`);if(T[c].e){const r=Object.keys(g.sets||{}).filter(e=>E[e]&&exDone(w,d,e)).map(e=>'- '+E[e].n+': '+g.sets[e].filter(s=>s?.ok).map(s=>val(s)||'feita').join(' / '));if(r.length)o.push(`Semana ${w}, ${DN[d]}: ${T[c].n}\n${r.join('\n')}`)}});const q=racha();cp(o.length?`Racha: ${sem(q.n)}. Total: ${ent(q.A.length)}.\n\n${o.join('\n\n')}`:'Aínda non hai adestramentos apuntados.')};
- $('#rb').onclick=()=>{try{const x=JSON.parse($('#tx').value);if(!/^\d{4}-\d\d-\d\d$/.test(x.start)||!x.log||typeof x.log!='object')throw 0;S={start:x.start,round:+x.round||1,bands:x.bands||{},log:x.log,hid:S.hid};fix();ajustes('Datos recuperados.')}catch{ajustes('Ese texto non é unha copia válida. Non se cambiou nada.')}};
+ $('#cr').onclick=()=>{const o=[];for(let w=1;w<9;w++)D.forEach((c,d)=>{const g=get(w,d);if(T[c].k&&g.done)o.push(`Semana ${w}, ${DN[d]}: ${T[c].n.toLowerCase()}, ${g.min} min`);if(T[c].e){const r=Object.keys(g.sets||{}).filter(e=>E[e]&&exDone(w,d,e)).map(e=>'- '+E[e].n+': '+g.sets[e].filter(s=>s?.ok).map(s=>val(s)||'feita').join(' / '));if(r.length)o.push(`Semana ${w}, ${DN[d]}: ${T[c].n}\n${r.join('\n')}`)}});const q=racha();const pq=media(Array.from({length:7},(_,i)=>iso(add(new Date(),-i))));if(pq.n)o.unshift(`Pasos: media de ${nf(pq.m)} ao día nos últimos 7 días.`);cp(o.length?`Racha: ${sem(q.n)}. Total: ${ent(q.A.length)}.\n\n${o.join('\n\n')}`:'Aínda non hai adestramentos apuntados.')};
+ $('#rb').onclick=()=>{try{const x=JSON.parse($('#tx').value);if(!/^\d{4}-\d\d-\d\d$/.test(x.start)||!x.log||typeof x.log!='object')throw 0;S={start:x.start,round:+x.round||1,bands:x.bands||{},log:x.log,hid:S.hid,pasos:Object.fromEntries(Object.entries(x.pasos||{}).filter(([d,v])=>/^\d{4}-\d\d-\d\d$/.test(d)&&+v>0).map(([d,v])=>[d,+v])),meta:+x.meta||undefined,nometa:x.nometa};fix();ajustes('Datos recuperados.')}catch{ajustes('Ese texto non é unha copia válida. Non se cambiou nada.')}};
  let sure=0;$('#nr').onclick=e=>{if(!sure++){e.target.textContent='Toca outra vez para confirmar';return}const n=new Date();S.round++;S.start=iso(add(n,(8-n.getDay())%7));save();ajustes('Nova volta. Empezas o '+fmt(day(S.start))+'.')}}
 // ---------- DESCANSO ----------
 let iv,end=0;const R=$('#rest'),stop=()=>{clearInterval(iv);R.hidden=true};
@@ -296,7 +342,7 @@ const rest=()=>{clearInterval(iv);const z=Date.now()+6e4;$('#rm').textContent=SE
 $('#rx').onclick=stop;
 // ---------- NAVEGACIÓN ----------
 function go(){stop();const[n,a,b,c]=location.hash.slice(1).split('-');const cu=n=='progreso'||n=='ajustes'?n:n=='dia'||n=='ej'?'':'hoy';document.querySelectorAll('#nav a').forEach(x=>x.dataset.n==cu?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));const w=+a,d=+b,i=+c,vw=w>=1&&w<=8&&w%1==0,vd=vw&&D[d];
- if(n=='ajustes')ajustes();else if(n=='progreso'){mes=0;pick=11;progreso()}else if(n=='ej'&&vd&&T[D[d]].e?.[i])ej(w,d,i);else if(n=='dia'&&vd)dia(w,d);else semana(n=='semana'&&vw?w:0);
+ if(n=='ajustes')ajustes();else if(n=='progreso'){mes=0;pick=11;psem=0;pdia='';progreso()}else if(n=='ej'&&vd&&T[D[d]].e?.[i])ej(w,d,i);else if(n=='dia'&&vd)dia(w,d);else semana(n=='semana'&&vw?w:0);
  scrollTo(0,n=='semana'&&vw?Math.max(0,$('.nav').offsetTop-20):0);if(end&&$('#fin'))$('#fin').scrollIntoView({block:'center'});end=0}
 addEventListener('hashchange',go);go();
 }</script></body></html>
